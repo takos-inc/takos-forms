@@ -25,7 +25,7 @@ variable "app_url" {
 variable "worker_manifest_url" {
   description = "Public HTTPS URL of the immutable WorkerBundle/1.0.0 JSON manifest for Takos Forms."
   type        = string
-  default     = "https://raw.githubusercontent.com/takos-inc/takos-forms/0000000000000000000000000000000000000000/deploy/takoform-edge-v1/artifacts/worker-manifest.json"
+  default     = "https://raw.githubusercontent.com/takos-inc/takos-forms/0ceda4f1f5a4864c640c0457e9fc66d22cb9bcc4/deploy/takoform-edge-v1/artifacts/worker-manifest.json"
   nullable    = false
 
   validation {
@@ -42,7 +42,7 @@ variable "worker_manifest_url" {
 variable "worker_manifest_sha256" {
   description = "Lowercase 64-hex SHA-256 digest of worker-manifest.json."
   type        = string
-  default     = "0000000000000000000000000000000000000000000000000000000000000000"
+  default     = "e735ef32f122b4e643ca687a96ad456403fff72ff37cd322e33575e922d78ffb"
   nullable    = false
 
   validation {
@@ -54,7 +54,7 @@ variable "worker_manifest_sha256" {
 variable "assets_manifest_url" {
   description = "Public HTTPS URL of the immutable StaticAssetBundle/1.0.0 JSON manifest for Takos Forms UI assets."
   type        = string
-  default     = "https://raw.githubusercontent.com/takos-inc/takos-forms/0000000000000000000000000000000000000000/deploy/takoform-edge-v1/artifacts/assets-manifest.json"
+  default     = "https://raw.githubusercontent.com/takos-inc/takos-forms/0ceda4f1f5a4864c640c0457e9fc66d22cb9bcc4/deploy/takoform-edge-v1/artifacts/assets-manifest.json"
   nullable    = false
 
   validation {
@@ -71,7 +71,7 @@ variable "assets_manifest_url" {
 variable "assets_manifest_sha256" {
   description = "Lowercase 64-hex SHA-256 digest of assets-manifest.json."
   type        = string
-  default     = "0000000000000000000000000000000000000000000000000000000000000000"
+  default     = "212a6148e4629f36eec452ff846756d5b26578dbfc57d3880fd3e422042befd2"
   nullable    = false
 
   validation {
@@ -83,7 +83,7 @@ variable "assets_manifest_sha256" {
 variable "schema_manifest_url" {
   description = "Public HTTPS URL of the immutable SQLiteMigrationSet/1.0.0 JSON manifest for Takos Forms."
   type        = string
-  default     = "https://raw.githubusercontent.com/takos-inc/takos-forms/0000000000000000000000000000000000000000/deploy/takoform-edge-v1/artifacts/schema-manifest.json"
+  default     = "https://raw.githubusercontent.com/takos-inc/takos-forms/0ceda4f1f5a4864c640c0457e9fc66d22cb9bcc4/deploy/takoform-edge-v1/artifacts/schema-manifest.json"
   nullable    = false
 
   validation {
@@ -100,7 +100,7 @@ variable "schema_manifest_url" {
 variable "schema_manifest_sha256" {
   description = "Lowercase 64-hex SHA-256 digest of schema-manifest.json."
   type        = string
-  default     = "0000000000000000000000000000000000000000000000000000000000000000"
+  default     = "388b07eb8747af857a8539c4fd3a71b0c7e9fed191d8560a9e7118ae73eed3f1"
   nullable    = false
 
   validation {
