@@ -1,0 +1,10 @@
+{
+  "files": [
+    {
+      "path": "migrations/0001_init.sql",
+      "url": "https://raw.githubusercontent.com/takos-inc/takos-forms/86cf5745da7da9e8e5525dc6a6f2d1c32d9a53d1/deploy/takoform-edge-v1/artifacts/migrations/0001_init.sql",
+      "sha256": "ab847ca37532dc44206e282f48f3323367a0304b97edce613705815a0e4496b1",
+      "mediaType": "application/sql"
+    }
+  ]
+}
