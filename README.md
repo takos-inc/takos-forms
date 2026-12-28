@@ -22,12 +22,14 @@ Pure-edge form builder and submission collector built with `@takos-inc/edge-kit`
 | `list_submissions` | Inspect and filter submissions for a form. |
 | `export_submissions` | Export submissions as formula-safe CSV or structured JSON. |
 
-## Deploy (OpenTofu / Takoform Edge v1)
+## Deploy (OpenTofu / Takoform Edge v1 & v2)
+
+Owner UI and `/api/*` authentication fail closed by default. Takosumi-managed installs automatically deliver OIDC variables (`takosumi_accounts_issuer_url`, `takosumi_accounts_client_id`, `takosumi_accounts_owner_sub`). For standalone deployments, configure OIDC or supply `app_access_token` (or explicitly opt in to `-var allow_unauthenticated_access=true` for private/local testing only):
 
 ```sh
-cd deploy/takoform-edge-v1
+cd deploy/takoform-edge-v1 # or deploy/takoform-edge-v2
 tofu init -lockfile=readonly
-tofu apply
+TF_VAR_app_access_token="<strong-random-token>" tofu apply
 ```
 
 Outputs: `launch_url`, `app_url`, `mcp_url`, `worker_name`, `edge_resource_ids`.

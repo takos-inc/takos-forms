@@ -203,9 +203,9 @@ variable "mcp_auth_token" {
 }
 
 variable "allow_unauthenticated_access" {
-  description = "Allow direct UI access for personal standalone deployments when neither OIDC nor app_access_token is configured. Automatically overridden when OIDC or app_access_token is set."
+  description = "Serve the Takos Forms owner UI and /api/* without authentication (local/private testing only). Disabled by default; automatically ignored when OIDC or app_access_token is configured."
   type        = bool
-  default     = true
+  default     = false
   nullable    = false
 }
 

@@ -41,6 +41,8 @@ locals {
   has_client_secret_var  = nonsensitive(trimspace(var.takosumi_accounts_client_secret) != "")
   has_app_access_token   = nonsensitive(trimspace(var.app_access_token) != "")
   has_mcp_auth_token     = nonsensitive(trimspace(var.mcp_auth_token) != "")
+  has_any_oidc_var       = local.accounts_issuer_url != "" || local.accounts_client_id != "" || local.has_client_secret_var || local.redirect_uri != "" || local.accounts_owner_sub != ""
+  has_partial_oidc       = local.has_any_oidc_var && !local.has_oidc
 
   needs_session_secret    = local.has_oidc || local.has_app_access_token
   allocate_session_secret = local.needs_session_secret && !local.has_session_secret_var
@@ -50,13 +52,13 @@ locals {
   effective_mcp_token     = local.has_mcp_auth_token ? trimspace(var.mcp_auth_token) : (local.allocate_mcp_auth_token ? random_bytes.mcp_auth_token[0].hex : "")
   deliver_mcp_auth_token  = local.has_mcp_auth_token || local.allocate_mcp_auth_token
 
-  effective_allow_unauth_ui = var.allow_unauthenticated_access && !local.has_oidc && !local.has_app_access_token
+  effective_allow_unauth_ui = var.allow_unauthenticated_access && !local.has_any_oidc_var && !local.has_app_access_token
 
   worker_vars = merge(
     var.app_url != "" ? { APP_URL = var.app_url } : {},
     local.workspace_id != "" ? { APP_WORKSPACE_ID = local.workspace_id } : {},
     local.capsule_id != "" ? { APP_CAPSULE_ID = local.capsule_id } : {},
-    local.accounts_issuer_url != "" ? { OIDC_ISSUER_URL = local.accounts_issuer_url } : {},
+    local.has_oidc ? { OIDC_ISSUER_URL = local.accounts_issuer_url } : {},
     local.has_oidc ? { OIDC_CLIENT_ID = local.accounts_client_id } : {},
     local.has_oidc && local.redirect_uri != "" ? { OIDC_REDIRECT_URI = local.redirect_uri } : {},
     local.has_oidc && local.accounts_owner_sub != "" ? { OIDC_OWNER_SUB = local.accounts_owner_sub } : {},
@@ -134,8 +136,13 @@ resource "edge_worker" "worker" {
 
   lifecycle {
     precondition {
+      condition     = !local.has_partial_oidc
+      error_message = "Partial OIDC configuration is not allowed: set both takosumi_accounts_issuer_url and takosumi_accounts_client_id when configuring any takosumi_accounts_* variable."
+    }
+
+    precondition {
       condition     = local.effective_allow_unauth_ui || local.has_oidc || local.has_app_access_token
-      error_message = "Takos Forms UI requires OIDC, app_access_token, or allow_unauthenticated_access = true."
+      error_message = "Takos Forms UI requires OIDC (takosumi_accounts_issuer_url + takosumi_accounts_client_id), app_access_token, or explicit allow_unauthenticated_access = true."
     }
 
     precondition {
